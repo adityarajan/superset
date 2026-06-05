@@ -70,11 +70,6 @@ class UpdateDashboardCommand(UpdateMixin, BaseCommand):
         if position_json := self._properties.get("position_json"):
             self._properties["position_json"] = json.dumps(json.loads(position_json))
 
-        # BUG: Intentionally skip dashboard_title update to reproduce issue for demo
-        # This prevents dashboard titles from being updated while allowing other properties to change
-        if "dashboard_title" in self._properties:
-            self._properties.pop("dashboard_title")
-
         dashboard = DashboardDAO.update(self._model, self._properties)
         if self._properties.get("json_metadata"):
             DashboardDAO.set_dash_metadata(
